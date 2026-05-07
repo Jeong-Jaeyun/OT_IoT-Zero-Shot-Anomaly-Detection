@@ -346,6 +346,7 @@ def save_window_stats_artifact(metadata: pd.DataFrame, config: dict[str, Any]) -
         "lf_descriptor_mode",
         "lf_groups",
         "lf_group_dimensions",
+        "selected_mode_indices",
         "evaluation_included",
         "evaluation_excluded_reason",
         "free_energy",
@@ -886,7 +887,7 @@ def generate_descriptor_dataset(config: dict[str, Any], logger) -> dict[str, Any
             mode_energy=spectral_result.get("mode_energy"),
             k=config["spectral"]["k_modes"],
             eps=eps,
-            selection_strategy=config["spectral"].get("selection", "lowest"),
+            selection_strategy=config["spectral"].get("selection", "low_high"),
             band_scope=config["spectral"].get("band_scope", "selected"),
             band_cut=float(config["spectral"].get("band_cut", 1.0)),
             band_cut_strategy=str(config["spectral"].get("band_cut_strategy", "eigenvalue")),
@@ -990,8 +991,9 @@ def generate_descriptor_dataset(config: dict[str, Any], logger) -> dict[str, Any
             "total_packets": total_packets,
             "total_bytes": _compute_window_total_bytes(window_df),
             "spectral_mode": config["spectral"]["mode"],
-            "spectral_selection": config["spectral"].get("selection", "lowest"),
+            "spectral_selection": config["spectral"].get("selection", "low_high"),
             "spectral_decomposition": str(spectral_result.get("decomposition", "eigh")),
+            "selected_mode_indices": ",".join(str(int(index)) for index in descriptor_result["selected_mode_indices"]),
             "spectral_entropy_active_support": descriptor_result["spectral_entropy_active_support"],
             "spectral_support_size": descriptor_result["spectral_support_size"],
             "spectral_support_ratio": descriptor_result["spectral_support_ratio"],
@@ -1212,6 +1214,7 @@ def _save_error_reports(report_dir: Path, scores_df: pd.DataFrame, top_k: int) -
         "spectral_decomposition",
         "lf_descriptor_mode",
         "lf_groups",
+        "selected_mode_indices",
     ]
     available_columns = [column for column in columns if column in scores_df.columns]
     available_columns.extend([column for column in _window_label_columns(scores_df) if column not in available_columns])
@@ -1285,6 +1288,34 @@ def compute_descriptor_direction_summary(scores_df: pd.DataFrame) -> pd.DataFram
             }
         )
     return pd.DataFrame.from_records(rows)
+
+
+DESCRIPTOR_CORRELATION_COLUMNS = [
+    "band_ratio",
+    "temporal_band_ratio",
+    "cross_ratio",
+    "spectral_entropy",
+    "temporal_entropy",
+    "cross_entropy",
+    "band_energy_low",
+    "band_energy_high",
+    "temporal_band_energy_low",
+    "temporal_band_energy_high",
+    "cross_energy",
+    "spectral_entropy_active_support",
+    "temporal_entropy_active_support",
+]
+
+
+def compute_descriptor_correlation_matrix(scores_df: pd.DataFrame) -> pd.DataFrame:
+    available_columns = [column for column in DESCRIPTOR_CORRELATION_COLUMNS if column in scores_df.columns]
+    if len(available_columns) < 2:
+        return pd.DataFrame()
+    numeric = scores_df.loc[:, available_columns].apply(pd.to_numeric, errors="coerce")
+    numeric = numeric.dropna(axis=1, how="all")
+    if numeric.shape[1] < 2:
+        return pd.DataFrame()
+    return numeric.corr(method="pearson").fillna(0.0)
 
 
 def score_dataset(
@@ -1372,6 +1403,7 @@ def score_dataset(
     metadata["decision_threshold"] = threshold
     metadata["predicted_label"] = (metadata["collapse_score"] >= threshold).astype(int)
     descriptor_direction_summary = compute_descriptor_direction_summary(metadata)
+    descriptor_correlation_matrix = compute_descriptor_correlation_matrix(metadata)
 
     metrics = {
         "active_label_column": dataset.get("active_label_column", "primary_label_any_attack"),
@@ -1384,6 +1416,7 @@ def score_dataset(
         "threshold": float(threshold),
         "mahalanobis_thresholds": mahalanobis_thresholds,
         "descriptor_direction_summary": descriptor_direction_summary.to_dict(orient="records"),
+        "descriptor_correlation_columns": list(descriptor_correlation_matrix.columns),
         "free_energy_stats": free_energy_stats,
         "size_adjustment_stats": size_adjustment_stats,
         "evaluation_filter": evaluation_filter_stats,
@@ -1410,6 +1443,11 @@ def score_dataset(
         report_dir = make_output_paths(config)["report_dir"]
         save_dataframe(report_dir / "scores.csv", metadata)
         save_dataframe(report_dir / "descriptor_direction_summary.csv", descriptor_direction_summary)
+        if not descriptor_correlation_matrix.empty:
+            save_dataframe(
+                report_dir / "descriptor_correlation_matrix.csv",
+                descriptor_correlation_matrix.reset_index(names="metric"),
+            )
         save_json(report_dir / "metrics.json", metrics)
         _save_error_reports(report_dir, metadata, top_k=int(score_cfg.get("false_positive_report_topk", 30)))
     save_case_artifacts(metadata, config, top_k=int(score_cfg.get("false_positive_report_topk", 30)))
@@ -1444,6 +1482,7 @@ def evaluate_saved_outputs(config: dict[str, Any], logger) -> dict[str, Any]:
     scores_df["evaluation_excluded_reason"] = evaluation_reasons
     threshold = float(scores_df["decision_threshold"].iloc[0])
     descriptor_direction_summary = compute_descriptor_direction_summary(scores_df)
+    descriptor_correlation_matrix = compute_descriptor_correlation_matrix(scores_df)
     metrics = {
         "active_label_column": str(scores_df.get("active_label_column", pd.Series(["primary_label_any_attack"])).iloc[0]),
         "score_composition": str(score_cfg.get("composition", "free_energy_plus_band_ratio")),
@@ -1453,6 +1492,7 @@ def evaluate_saved_outputs(config: dict[str, Any], logger) -> dict[str, Any]:
         "threshold_strategy": str(score_cfg.get("threshold_strategy", "f1")),
         "threshold": threshold,
         "descriptor_direction_summary": descriptor_direction_summary.to_dict(orient="records"),
+        "descriptor_correlation_columns": list(descriptor_correlation_matrix.columns),
         "evaluation_filter": evaluation_filter_stats,
         "train": compute_classification_metrics(
             scores_df.loc[(scores_df["split"] == "train") & scores_df["evaluation_included"], "label"].to_numpy(dtype=int),
@@ -1473,6 +1513,11 @@ def evaluate_saved_outputs(config: dict[str, Any], logger) -> dict[str, Any]:
     report_dir = make_output_paths(config)["report_dir"]
     save_dataframe(report_dir / "scores.csv", scores_df)
     save_dataframe(report_dir / "descriptor_direction_summary.csv", descriptor_direction_summary)
+    if not descriptor_correlation_matrix.empty:
+        save_dataframe(
+            report_dir / "descriptor_correlation_matrix.csv",
+            descriptor_correlation_matrix.reset_index(names="metric"),
+        )
     save_json(report_dir / "metrics.json", metrics)
     _save_error_reports(report_dir, scores_df, top_k=int(score_cfg.get("false_positive_report_topk", 30)))
     save_window_stats_artifact(scores_df, config)

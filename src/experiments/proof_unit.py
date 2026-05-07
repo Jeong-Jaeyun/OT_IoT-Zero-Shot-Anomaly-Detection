@@ -18,8 +18,14 @@ from graph.laplacian import compute_laplacian
 from graph.node_indexer import build_node_index
 from models.mahalanobis import SpectralMahalanobisEnergy
 from models.qbm import QuantumBoltzmannModel
-from pipeline import _compute_graph_density, _validate_mahalanobis_threshold_contract, compute_descriptor_direction_summary
+from pipeline import (
+    _compute_graph_density,
+    _validate_mahalanobis_threshold_contract,
+    compute_descriptor_correlation_matrix,
+    compute_descriptor_direction_summary,
+)
 from experiments.ablation import _set_ablation_roots, ablation_experiments, descriptor_ablation_experiments
+from spectral.chebyshev import ChebyshevSpectralTransformer, ExactEigenSpectralTransformer, build_spectral_transformer
 from spectral.descriptor import build_spectral_descriptor
 from spectral.eigendecomp import spectral_decompose_operator
 from spectral.gft import graph_fourier_transform
@@ -85,6 +91,7 @@ def test_lf_descriptor_dimension() -> None:
     assert spatial["spectral_support_size"] >= 0
     assert np.array_equal(spatial["selected_lambda"], spatial["lambda_k"])
     assert np.array_equal(spatial["selected_mode_energy"], spatial["signal_energy_per_band"])
+    assert np.array_equal(spatial["selected_mode_indices"], spatial["selected_indices"])
 
     X_bins = compute_node_feature_bins(window, node_to_idx=node_to_idx, tau=8, zscore=False)
     temporal_energy = compute_temporal_energy_spectrum(X_bins, fft_window="hann")
@@ -108,6 +115,53 @@ def test_lf_descriptor_dimension() -> None:
         "temporal_frequency",
         "cross",
     )
+
+
+def test_spectral_descriptor_default_selection_strategy() -> None:
+    eigenvalues = np.arange(10, dtype=float)
+    mode_energy = np.arange(1, 11, dtype=float)
+    spatial = build_spectral_descriptor(eigenvalues=eigenvalues, X_hat=None, mode_energy=mode_energy, k=4)
+
+    assert np.array_equal(spatial["selected_indices"], np.array([0, 1, 8, 9]))
+    assert np.array_equal(spatial["selected_lambda"][:4], np.array([0.0, 1.0, 8.0, 9.0]))
+
+
+def test_spectral_transformer_primary_path_exact() -> None:
+    base_config = {
+        "spectral": {"mode": "exact", "k_modes": 4, "epsilon": 1e-8, "sparse_threshold": 256},
+        "laplacian": {"type": "normalized", "self_loop_epsilon": 1e-3},
+        "graph": {"mode": "symmetrized"},
+    }
+    exact_transformer = build_spectral_transformer(base_config)
+    assert isinstance(exact_transformer, ExactEigenSpectralTransformer)
+
+    adjacency = np.array(
+        [
+            [0.0, 1.0, 0.0],
+            [1.0, 0.0, 1.0],
+            [0.0, 1.0, 0.0],
+        ]
+    )
+    node_features = np.array(
+        [
+            [1.0, 0.0],
+            [0.5, 1.0],
+            [0.0, 0.5],
+        ]
+    )
+    spectral_result = exact_transformer.fit_transform(adjacency, node_features)
+    assert spectral_result["approximate"] is False
+    assert spectral_result["eigenvectors"] is not None
+    assert spectral_result["x_hat"].shape == node_features.shape
+    assert spectral_result["decomposition"] in {"eigh", "svd"}
+
+    chebyshev_config = {
+        "spectral": {"mode": "chebyshev", "k_modes": 4, "epsilon": 1e-8, "sparse_threshold": 256},
+        "laplacian": {"type": "normalized", "self_loop_epsilon": 1e-3},
+        "graph": {"mode": "symmetrized"},
+    }
+    chebyshev_transformer = build_spectral_transformer(chebyshev_config)
+    assert isinstance(chebyshev_transformer, ChebyshevSpectralTransformer)
 
 
 def test_lf_descriptor_group_dimensions() -> None:
@@ -203,13 +257,19 @@ def test_mahalanobis_threshold_contract_and_direction_summary() -> None:
             "evaluation_included": [True, True, True, True],
             "spectral_entropy": [0.1, 0.2, 0.4, 0.6],
             "temporal_entropy": [0.2, 0.2, 0.5, 0.7],
+            "temporal_band_ratio": [0.2, 0.3, 0.8, 0.9],
             "cross_energy": [1.0, 1.5, 2.0, 3.0],
+            "cross_ratio": [0.02, 0.06, 0.32, 0.54],
             "free_energy": [2.0, 3.0, 5.0, 7.0],
+            "band_ratio": [0.1, 0.2, 0.4, 0.6],
         }
     )
     summary = compute_descriptor_direction_summary(scores_df)
     assert list(summary["metric"]) == ["spectral_entropy", "temporal_entropy", "cross_energy", "free_energy"]
     assert set(summary["direction"]) == {"attack_higher"}
+    corr = compute_descriptor_correlation_matrix(scores_df)
+    assert {"band_ratio", "temporal_band_ratio", "cross_ratio"}.issubset(set(corr.columns))
+    assert np.isclose(float(corr.loc["band_ratio", "band_ratio"]), 1.0)
 
 
 def test_qiskit_qbm_circuit_simulation() -> None:
@@ -239,6 +299,8 @@ def test_qiskit_qbm_circuit_simulation() -> None:
 def main() -> None:
     test_canonical_dedup()
     test_lf_descriptor_dimension()
+    test_spectral_descriptor_default_selection_strategy()
+    test_spectral_transformer_primary_path_exact()
     test_lf_descriptor_group_dimensions()
     test_graph_monitoring_helpers()
     test_ablation_experiment_definitions()

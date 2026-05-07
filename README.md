@@ -41,10 +41,9 @@ Each ablation writes to its own `outputs/ablation/<name>` and
 `artifacts/ablation/<name>` directory so reports, descriptors, and case files
 remain traceable.
 
-For basis-stability experiments, set `fusion.descriptor_mode: compact` to use
-only `[R_G, H_G, E_low, E_high]`, temporal core, and cross terms. Keep
-`fusion.descriptor_mode: full` or the default `components` list for the legacy
-47-dimensional descriptor.
+The default descriptor mode is `compact`: `[R_G, H_G, E_low, E_high]`,
+temporal core, and cross terms. Use `fusion.descriptor_mode: full` for the
+legacy 47-dimensional descriptor with selected spectral modes.
 
 Use `spectral.mode: exact` for main results. `chebyshev` is only a scalability
 appendix mode because it approximates spectral energy without an exact
@@ -58,5 +57,6 @@ The data config must provide `data.raw_csv` or `data.raw_root` plus the canonica
 - `outputs/.../reports/metrics.json`
 - `outputs/.../reports/scores.csv`
 - `outputs/.../reports/descriptor_direction_summary.csv`
+- `outputs/.../reports/descriptor_correlation_matrix.csv`
 - `outputs/.../descriptors/descriptor_metadata.csv`
 - `artifacts/.../windows/window_stats.csv`

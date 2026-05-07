@@ -55,7 +55,7 @@ temporal:
   zscore: false
 
 fusion:
-  descriptor_mode: null
+  descriptor_mode: compact
   components:
     - spatial
     - temporal

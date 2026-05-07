@@ -130,6 +130,52 @@ def plot_label_grouped_boxplots(
     plt.close()
 
 
+DESCRIPTOR_CORRELATION_COLUMNS = [
+    "band_ratio",
+    "temporal_band_ratio",
+    "cross_ratio",
+    "spectral_entropy",
+    "temporal_entropy",
+    "cross_entropy",
+    "band_energy_low",
+    "band_energy_high",
+    "temporal_band_energy_low",
+    "temporal_band_energy_high",
+    "cross_energy",
+    "spectral_entropy_active_support",
+    "temporal_entropy_active_support",
+]
+
+
+def _descriptor_correlation_matrix(scores_df: pd.DataFrame) -> pd.DataFrame:
+    available = [column for column in DESCRIPTOR_CORRELATION_COLUMNS if column in scores_df.columns]
+    if len(available) < 2:
+        return pd.DataFrame()
+    numeric = scores_df.loc[:, available].apply(pd.to_numeric, errors="coerce")
+    numeric = numeric.dropna(axis=1, how="all")
+    if numeric.shape[1] < 2:
+        return pd.DataFrame()
+    return numeric.corr(method="pearson").fillna(0.0)
+
+
+def plot_descriptor_correlation_matrix(scores_df: pd.DataFrame, output_path: str | Path) -> None:
+    corr = _descriptor_correlation_matrix(scores_df)
+    if corr.empty:
+        return
+
+    labels = list(corr.columns)
+    fig_size = max(7, 0.55 * len(labels) + 3)
+    plt.figure(figsize=(fig_size, fig_size))
+    plt.imshow(corr.to_numpy(dtype=float), cmap="coolwarm", vmin=-1.0, vmax=1.0)
+    plt.xticks(np.arange(len(labels)), labels, rotation=45, ha="right")
+    plt.yticks(np.arange(len(labels)), labels)
+    plt.colorbar(label="Pearson r")
+    plt.title("Descriptor Correlation Matrix")
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=180)
+    plt.close()
+
+
 def plot_eigenvalue_profile(descriptors_raw: np.ndarray, labels: np.ndarray, k_modes: int, output_path: str | Path) -> None:
     spatial_offset = 4
     if descriptors_raw.shape[1] < spatial_offset + k_modes:
@@ -245,6 +291,7 @@ def generate_all_figures(
         output_dir / "graph_degeneration_boxplot.png",
         "Graph Degeneration Diagnostics",
     )
+    plot_descriptor_correlation_matrix(scores_df, output_dir / "descriptor_correlation_matrix.png")
     plot_eigenvalue_profile(descriptors_raw, labels, k_modes, output_dir / "eigenvalue_profile.png")
     plot_energy_spectrum(descriptors_raw, labels, k_modes, output_dir / "energy_spectrum.png")
     plot_spectral_heatmap(descriptors_raw, labels, k_modes, output_dir / "spectral_heatmap.png")

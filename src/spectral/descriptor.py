@@ -69,7 +69,7 @@ def build_spectral_descriptor(
     k: int,
     eps: float = 1e-8,
     mode_energy: np.ndarray | None = None,
-    selection_strategy: str = "lowest",
+    selection_strategy: str = "low_high",
     band_scope: str = "selected",
     band_cut: float = 1.0,
     band_cut_strategy: str = "eigenvalue",
