@@ -21,6 +21,12 @@ window tables.
     attack sensitivity.
   - Produces `data\processed\experiments\lfses_diagnostics\diagnostics_summary.csv`.
 
+- `run_lfses_low_data_sensitivity.py`
+  - Runs supplementary low-data sensitivity checks.
+  - Sweeps normal training evidence over 5%, 10%, 25%, 50%, and 80% using
+    contiguous normal blocks, while keeping attack runs validation-only.
+  - Produces compact curated outputs under `results\lfses_low_data_sensitivity`.
+
 ## Recommended Order
 
 ```powershell
@@ -31,6 +37,7 @@ python .\src\preprocessing\build_lfses_windows.py --feature-set semantic_enhance
 
 conda run -n QEC python .\src\experiments\run_lfses_full_experiment.py
 conda run -n QEC python .\src\experiments\run_lfses_diagnostics.py
+python .\src\experiments\run_lfses_low_data_sensitivity.py
 ```
 
 ## Interpretation

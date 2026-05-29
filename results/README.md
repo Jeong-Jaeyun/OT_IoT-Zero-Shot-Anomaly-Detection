@@ -18,6 +18,18 @@ Regeneration helper scripts are local-only and intentionally excluded from the
 uploaded repository. The checked-in files here are the curated paper-facing
 outputs copied from `data\processed\experiments`.
 
+## Low-Data Sensitivity
+
+`lfses_low_data_sensitivity` contains supplementary train-size sensitivity
+outputs:
+
+- `summary.csv`: per-policy, per-fraction, per-seed scalar metrics.
+- `summary_by_fraction.csv`: mean/std aggregate metrics by train fraction.
+- `family_recall.csv`: family-wise recall for each run.
+- `family_recall_mean.csv`: mean/std family-wise recall across seeds.
+- `variant_recall.csv`: variant-wise recall by train fraction.
+- `semantic_phase_topic_feature_diff.csv`: phase/topic feature comparison.
+
 Figure outputs are written to:
 
 ```text

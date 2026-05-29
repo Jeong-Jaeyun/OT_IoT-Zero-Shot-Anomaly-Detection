@@ -1,0 +1,49 @@
+{
+  "created_at_utc": "2026-05-29T11:43:08+00:00",
+  "protocol": "low-data zero-shot sensitivity; train on sampled normal blocks, validate on remaining normal plus all attack runs",
+  "policies": [
+    "network_only_endpoint",
+    "semantic_enhanced_device_phase",
+    "semantic_enhanced_device_topic"
+  ],
+  "train_fractions": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.8
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "threshold_quantile": 0.95,
+  "normal_block_windows": 50,
+  "outputs": {
+    "summary": "results\\lfses_low_data_sensitivity\\summary.csv",
+    "summary_by_fraction": "results\\lfses_low_data_sensitivity\\summary_by_fraction.csv",
+    "family_recall": "results\\lfses_low_data_sensitivity\\family_recall.csv",
+    "family_recall_mean": "results\\lfses_low_data_sensitivity\\family_recall_mean.csv",
+    "variant_recall": "results\\lfses_low_data_sensitivity\\variant_recall.csv",
+    "selected_normal_split_units": "results\\lfses_low_data_sensitivity\\selected_normal_split_units.csv",
+    "semantic_phase_topic_feature_diff": "results\\lfses_low_data_sensitivity\\semantic_phase_topic_feature_diff.csv",
+    "semantic_phase_topic_feature_check": "results\\lfses_low_data_sensitivity\\semantic_phase_topic_feature_check.json"
+  },
+  "semantic_feature_check": {
+    "phase_path": "results\\lfses_schedule\\full_72\\semantic_enhanced_device_phase\\diagnostic_features.csv",
+    "topic_path": "results\\lfses_schedule\\full_72\\semantic_enhanced_device_topic\\diagnostic_features.csv",
+    "phase_shape": [
+      5803,
+      29
+    ],
+    "topic_shape": [
+      5803,
+      29
+    ],
+    "columns_equal": true,
+    "common_columns": 29,
+    "differing_columns": 3,
+    "identical_common_values": false
+  }
+}

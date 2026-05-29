@@ -1,0 +1,16 @@
+{
+  "phase_path": "results\\lfses_schedule\\full_72\\semantic_enhanced_device_phase\\diagnostic_features.csv",
+  "topic_path": "results\\lfses_schedule\\full_72\\semantic_enhanced_device_topic\\diagnostic_features.csv",
+  "phase_shape": [
+    5803,
+    29
+  ],
+  "topic_shape": [
+    5803,
+    29
+  ],
+  "columns_equal": true,
+  "common_columns": 29,
+  "differing_columns": 3,
+  "identical_common_values": false
+}
