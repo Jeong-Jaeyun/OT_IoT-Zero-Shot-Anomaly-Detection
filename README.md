@@ -11,7 +11,6 @@ src/
   preprocessing/        pcapng -> packet rows -> window node/edge tables
   experiments/          Smoke, full, and diagnostic experiments
 
-scripts/                Packet capture helper scripts
 config/                 MQTT connection example; local credentials are ignored
 docs/                   Working notes and design memos
 data/
@@ -35,7 +34,7 @@ persistence, credential theft, or exploit behavior.
 
 ## Local Configuration
 
-`data/`, `video_record/`, capture path files, and the real
+`data/`, `video_record/`, `scripts/`, capture path files, and the real
 `config/rashpi.mqtt` are intentionally ignored by Git. Create the local MQTT
 configuration from the example before collecting traffic:
 
@@ -45,18 +44,17 @@ Copy-Item .\config\rashpi.mqtt.example .\config\rashpi.mqtt
 
 ## Capture And Emulate
 
-Run PowerShell as Administrator for packet capture:
+Packet capture and collection helper scripts are local-only and are not included
+in this repository. Use your own capture tooling if packet traces are needed,
+and run the emulator directly against the target MQTT broker:
 
 ```powershell
-.\scripts\start_mqtt_capture.ps1 -Broker 192.168.35.2 -Port 1883
-.\scripts\run_attack_collection.ps1 -Execute -IdleSeconds 20
-.\scripts\stop_mqtt_capture.ps1
+py .\src\attack_simulator\ransomware_like_mqtt_simulator.py --execute --host 192.168.35.2 --port 1883
+py .\src\attack_simulator\scenarios\worm_fast.py --execute --variant low --seed 1 --host 192.168.35.2 --port 1883
 ```
 
-`run_attack_collection.ps1` runs the 72 attack-family combinations
-sequentially: 8 profiles x 3 variants x 3 seeds. It writes a collection CSV and
-JSONL with `run_id`, profile, variant, seed, start/end UTC, and manifest paths
-so the long pcap can be sliced later.
+The full collection matrix used for the curated results is 8 behavior profiles
+x 3 variants x 3 seeds.
 
 ## Preprocess
 

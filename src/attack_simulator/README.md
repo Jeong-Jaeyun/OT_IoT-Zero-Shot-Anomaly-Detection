@@ -45,23 +45,18 @@ py .\src\attack_simulator\scenarios\identity_lotl.py
 
 ## Publish to the MQTT broker
 
-For a demo network, pass the broker once when capture starts. The capture script
-writes the selected broker and port to `data\capture_paths.txt`, and the simulator
-reads that file automatically.
+For a demo network, pass the broker directly. Packet capture helpers are
+local-only and are intentionally excluded from the uploaded repository.
 
 ```powershell
-.\scripts\start_mqtt_capture.ps1 -Broker 192.168.35.2 -Port 1883
-py .\src\attack_simulator\ransomware_like_mqtt_simulator.py --execute
-.\scripts\stop_mqtt_capture.ps1
+py .\src\attack_simulator\ransomware_like_mqtt_simulator.py --execute --host 192.168.35.2 --port 1883
 ```
 
-For scenario-specific packet capture, use one of the files under
+For scenario-specific publishing, use one of the files under
 `src\attack_simulator\scenarios`:
 
 ```powershell
-.\scripts\start_mqtt_capture.ps1 -Broker 192.168.35.2 -Port 1883
-py .\src\attack_simulator\scenarios\privilege_heavy.py --execute --variant high --seed 1
-.\scripts\stop_mqtt_capture.ps1
+py .\src\attack_simulator\scenarios\privilege_heavy.py --execute --variant high --seed 1 --host 192.168.35.2 --port 1883
 ```
 
 Scenario entrypoints fix their own `--profile`. Do not pass `--profile` to a
@@ -74,7 +69,6 @@ You can also set the broker for the current shell:
 ```powershell
 $env:MQTT_BROKER = "192.168.35.2"
 $env:MQTT_PORT = "1883"
-.\scripts\start_mqtt_capture.ps1
 py .\src\attack_simulator\ransomware_like_mqtt_simulator.py --execute
 ```
 
@@ -83,7 +77,7 @@ Broker resolution order is:
 1. Simulator CLI options such as `--host` and `--port`.
 2. Environment variables: `MQTT_BROKER`, `MQTT_PORT`, `MQTT_USERNAME`,
    `MQTT_PASSWORD`, `MQTT_CLIENT_ID`.
-3. `data\capture_paths.txt`, which is updated by `scripts\start_mqtt_capture.ps1`.
+3. Optional local `data\capture_paths.txt` capture metadata.
 4. `config\rashpi.mqtt` for broker and credential hints.
 5. Local fallback `127.0.0.1:1883`.
 
@@ -172,22 +166,6 @@ Minimum attack-family collection:
 1 baseline control x 3 variants x 3 seeds = 9 baseline attack-like control runs
 ```
 
-PowerShell collection loop:
-
-```powershell
-.\scripts\start_mqtt_capture.ps1 -Broker 192.168.35.2 -Port 1883
-.\scripts\run_attack_collection.ps1 -Execute -IdleSeconds 20
-.\scripts\stop_mqtt_capture.ps1
-```
-
-Baseline control loop:
-
-```powershell
-.\scripts\start_mqtt_capture.ps1 -Broker 192.168.35.2 -Port 1883
-.\scripts\run_attack_collection.ps1 -Execute -BaselineOnly -IdleSeconds 20
-.\scripts\stop_mqtt_capture.ps1
-```
-
-The collection runner does not start or stop packet capture by itself. It logs
-each run to `data\raw\Ransomware\attack_collection_*.csv` and `.jsonl` with
-start/end UTC timestamps for later pcap slicing.
+The collection runner used for the experiment is local-only and excluded from
+Git. It logged each run to `data\raw\Ransomware\attack_collection_*.csv` and
+`.jsonl` with start/end UTC timestamps for later pcap slicing.

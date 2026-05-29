@@ -14,17 +14,9 @@ This folder is for paper-facing experiment outputs:
 - `scores.csv`: per-window scores and predicted labels.
 - `diagnostic_features.csv`: LFSES model input feature table.
 
-Regenerate the curated result folder with:
-
-```powershell
-.\scripts\collect_results.ps1
-```
-
-Generate color-print IEEE-style PNG/PDF figures with:
-
-```powershell
-python .\scripts\generate_result_figures.py
-```
+Regeneration helper scripts are local-only and intentionally excluded from the
+uploaded repository. The checked-in files here are the curated paper-facing
+outputs copied from `data\processed\experiments`.
 
 Figure outputs are written to:
 

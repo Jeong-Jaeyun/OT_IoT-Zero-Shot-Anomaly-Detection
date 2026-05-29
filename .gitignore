@@ -9,6 +9,7 @@ __pycache__/
 .vscode/
 
 # Local MQTT/capture state
+scripts/
 config/rashpi.mqtt
 rashpi.mqtt
 capture_paths.txt
