@@ -1,0 +1,10 @@
+gpiozero==2.0.1
+paho-mqtt==2.1.0
+
+# Recommended GPIO backend for Raspberry Pi.
+# If this fails with "command 'swig' failed", install the system package first:
+# sudo apt install swig python3-dev
+lgpio
+
+# Alternative GPIO backend for older Raspberry Pi environments.
+# RPi.GPIO==0.7.1
