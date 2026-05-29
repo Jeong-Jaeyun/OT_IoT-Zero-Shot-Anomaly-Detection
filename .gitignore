@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local editor state
+.vscode/
+
+# Local MQTT/capture state
+config/rashpi.mqtt
+rashpi.mqtt
+capture_paths.txt
+data/capture_paths.txt
+
+# Large local artifacts
+data/
+video_record/
+*.etl
+*.pcap
+*.pcapng
+*.parquet
+*.mp4

@@ -1,0 +1,895 @@
+{
+  "created_at_utc": "2026-05-28T21:47:58+00:00",
+  "mode": "full_72",
+  "policy": "network_only_endpoint",
+  "train_ratio": 0.7,
+  "threshold_quantile": 0.95,
+  "seed": 20260529,
+  "threshold": 25.750844559367124,
+  "train_windows": 2982,
+  "validation_windows": 2821,
+  "validation_normal_windows": 1279,
+  "validation_attack_windows": 1542,
+  "auroc": 0.9941512550843772,
+  "auprc": 0.9952647135298307,
+  "precision": 0.9469987228607918,
+  "recall": 0.9617380025940337,
+  "f1": 0.9543114543114544,
+  "fpr": 0.06489444878811572,
+  "fnr": 0.03826199740596628,
+  "tnr": 0.9351055512118843,
+  "balanced_accuracy": 0.948421776902959,
+  "train_normal_alarm_rate": 0.06270959087860496,
+  "validation_normal_alarm_rate": 0.06489444878811572,
+  "tn": 1196,
+  "fp": 83,
+  "fn": 59,
+  "tp": 1483,
+  "confusion_matrix": [
+    [
+      1196,
+      83
+    ],
+    [
+      59,
+      1483
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.9529880478087649,
+      "recall": 0.9351055512118843,
+      "f1-score": 0.9439621152328335,
+      "support": 1279.0
+    },
+    "1": {
+      "precision": 0.9469987228607918,
+      "recall": 0.9617380025940337,
+      "f1-score": 0.9543114543114544,
+      "support": 1542.0
+    },
+    "accuracy": 0.9496632399858206,
+    "macro avg": {
+      "precision": 0.9499933853347784,
+      "recall": 0.948421776902959,
+      "f1-score": 0.9491367847721439,
+      "support": 2821.0
+    },
+    "weighted avg": {
+      "precision": 0.9497141948949844,
+      "recall": 0.9496632399858206,
+      "f1-score": 0.9496192158564539,
+      "support": 2821.0
+    }
+  },
+  "score_margin_mean": 1554275.0103828998,
+  "score_margin_median": 20.181362130762864,
+  "score_margin_min": -25.34417293207488,
+  "normal_score_margin_mean": -19.353513700319905,
+  "attack_score_margin_mean": 2843472.475638251,
+  "per_scenario_confusion": [
+    {
+      "scenario": "cross_platform_infra",
+      "windows": 169,
+      "tn": 0,
+      "fp": 0,
+      "fn": 8,
+      "tp": 161
+    },
+    {
+      "scenario": "data_only_extortion",
+      "windows": 204,
+      "tn": 0,
+      "fp": 0,
+      "fn": 8,
+      "tp": 196
+    },
+    {
+      "scenario": "human_operated",
+      "windows": 193,
+      "tn": 0,
+      "fp": 0,
+      "fn": 4,
+      "tp": 189
+    },
+    {
+      "scenario": "identity_lotl",
+      "windows": 220,
+      "tn": 0,
+      "fp": 0,
+      "fn": 8,
+      "tp": 212
+    },
+    {
+      "scenario": "multi_extortion_quad_pressure",
+      "windows": 235,
+      "tn": 0,
+      "fp": 0,
+      "fn": 10,
+      "tp": 225
+    },
+    {
+      "scenario": "normal",
+      "windows": 1279,
+      "tn": 1196,
+      "fp": 83,
+      "fn": 0,
+      "tp": 0
+    },
+    {
+      "scenario": "privilege_heavy",
+      "windows": 172,
+      "tn": 0,
+      "fp": 0,
+      "fn": 5,
+      "tp": 167
+    },
+    {
+      "scenario": "stealth_dwell",
+      "windows": 187,
+      "tn": 0,
+      "fp": 0,
+      "fn": 10,
+      "tp": 177
+    },
+    {
+      "scenario": "worm_fast",
+      "windows": 162,
+      "tn": 0,
+      "fp": 0,
+      "fn": 6,
+      "tp": 156
+    }
+  ],
+  "per_profile_confusion": [
+    {
+      "profile": "cross_platform_infra",
+      "windows": 169,
+      "tn": 0,
+      "fp": 0,
+      "fn": 8,
+      "tp": 161
+    },
+    {
+      "profile": "data_only_extortion",
+      "windows": 204,
+      "tn": 0,
+      "fp": 0,
+      "fn": 8,
+      "tp": 196
+    },
+    {
+      "profile": "human_operated",
+      "windows": 193,
+      "tn": 0,
+      "fp": 0,
+      "fn": 4,
+      "tp": 189
+    },
+    {
+      "profile": "identity_lotl",
+      "windows": 220,
+      "tn": 0,
+      "fp": 0,
+      "fn": 8,
+      "tp": 212
+    },
+    {
+      "profile": "multi_extortion_quad_pressure",
+      "windows": 235,
+      "tn": 0,
+      "fp": 0,
+      "fn": 10,
+      "tp": 225
+    },
+    {
+      "profile": "privilege_heavy",
+      "windows": 172,
+      "tn": 0,
+      "fp": 0,
+      "fn": 5,
+      "tp": 167
+    },
+    {
+      "profile": "stealth_dwell",
+      "windows": 187,
+      "tn": 0,
+      "fp": 0,
+      "fn": 10,
+      "tp": 177
+    },
+    {
+      "profile": "worm_fast",
+      "windows": 162,
+      "tn": 0,
+      "fp": 0,
+      "fn": 6,
+      "tp": 156
+    },
+    {
+      "profile": "nan",
+      "windows": 1279,
+      "tn": 1196,
+      "fp": 83,
+      "fn": 0,
+      "tp": 0
+    }
+  ],
+  "per_variant_confusion": [
+    {
+      "variant": "high",
+      "windows": 243,
+      "tn": 0,
+      "fp": 0,
+      "fn": 17,
+      "tp": 226
+    },
+    {
+      "variant": "low",
+      "windows": 900,
+      "tn": 0,
+      "fp": 0,
+      "fn": 26,
+      "tp": 874
+    },
+    {
+      "variant": "medium",
+      "windows": 399,
+      "tn": 0,
+      "fp": 0,
+      "fn": 16,
+      "tp": 383
+    },
+    {
+      "variant": "nan",
+      "windows": 1279,
+      "tn": 1196,
+      "fp": 83,
+      "fn": 0,
+      "tp": 0
+    }
+  ],
+  "per_seed_confusion": [
+    {
+      "seed": "1.0",
+      "windows": 506,
+      "tn": 0,
+      "fp": 0,
+      "fn": 19,
+      "tp": 487
+    },
+    {
+      "seed": "2.0",
+      "windows": 504,
+      "tn": 0,
+      "fp": 0,
+      "fn": 21,
+      "tp": 483
+    },
+    {
+      "seed": "3.0",
+      "windows": 532,
+      "tn": 0,
+      "fp": 0,
+      "fn": 19,
+      "tp": 513
+    },
+    {
+      "seed": "nan",
+      "windows": 1279,
+      "tn": 1196,
+      "fp": 83,
+      "fn": 0,
+      "tp": 0
+    }
+  ],
+  "per_capture_confusion": [
+    {
+      "source_stem": "cross_platform_infra_high_seed1_attack_collection_20260528T202958Z",
+      "windows": 8,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 7
+    },
+    {
+      "source_stem": "cross_platform_infra_high_seed2_attack_collection_20260528T202958Z",
+      "windows": 8,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 8
+    },
+    {
+      "source_stem": "cross_platform_infra_high_seed3_attack_collection_20260528T202958Z",
+      "windows": 9,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 8
+    },
+    {
+      "source_stem": "cross_platform_infra_low_seed1_attack_collection_20260528T202958Z",
+      "windows": 34,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 33
+    },
+    {
+      "source_stem": "cross_platform_infra_low_seed2_attack_collection_20260528T202958Z",
+      "windows": 32,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 31
+    },
+    {
+      "source_stem": "cross_platform_infra_low_seed3_attack_collection_20260528T202958Z",
+      "windows": 35,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 34
+    },
+    {
+      "source_stem": "cross_platform_infra_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 14,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 13
+    },
+    {
+      "source_stem": "cross_platform_infra_medium_seed2_attack_collection_20260528T202958Z",
+      "windows": 14,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 13
+    },
+    {
+      "source_stem": "cross_platform_infra_medium_seed3_attack_collection_20260528T202958Z",
+      "windows": 15,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 14
+    },
+    {
+      "source_stem": "data_only_extortion_high_seed1_attack_collection_20260528T202958Z",
+      "windows": 10,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 9
+    },
+    {
+      "source_stem": "data_only_extortion_high_seed2_attack_collection_20260528T202958Z",
+      "windows": 11,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 10
+    },
+    {
+      "source_stem": "data_only_extortion_high_seed3_attack_collection_20260528T202958Z",
+      "windows": 11,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 10
+    },
+    {
+      "source_stem": "data_only_extortion_low_seed1_attack_collection_20260528T202958Z",
+      "windows": 38,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 38
+    },
+    {
+      "source_stem": "data_only_extortion_low_seed2_attack_collection_20260528T202958Z",
+      "windows": 41,
+      "tn": 0,
+      "fp": 0,
+      "fn": 2,
+      "tp": 39
+    },
+    {
+      "source_stem": "data_only_extortion_low_seed3_attack_collection_20260528T202958Z",
+      "windows": 40,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 39
+    },
+    {
+      "source_stem": "data_only_extortion_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 15
+    },
+    {
+      "source_stem": "data_only_extortion_medium_seed2_attack_collection_20260528T202958Z",
+      "windows": 19,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 18
+    },
+    {
+      "source_stem": "data_only_extortion_medium_seed3_attack_collection_20260528T202958Z",
+      "windows": 18,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 18
+    },
+    {
+      "source_stem": "human_operated_high_seed1_attack_collection_20260528T202958Z",
+      "windows": 10,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 10
+    },
+    {
+      "source_stem": "human_operated_high_seed2_attack_collection_20260528T202958Z",
+      "windows": 10,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 9
+    },
+    {
+      "source_stem": "human_operated_high_seed3_attack_collection_20260528T202958Z",
+      "windows": 10,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 10
+    },
+    {
+      "source_stem": "human_operated_low_seed1_attack_collection_20260528T202958Z",
+      "windows": 38,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 38
+    },
+    {
+      "source_stem": "human_operated_low_seed2_attack_collection_20260528T202958Z",
+      "windows": 36,
+      "tn": 0,
+      "fp": 0,
+      "fn": 2,
+      "tp": 34
+    },
+    {
+      "source_stem": "human_operated_low_seed3_attack_collection_20260528T202958Z",
+      "windows": 39,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 38
+    },
+    {
+      "source_stem": "human_operated_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 16
+    },
+    {
+      "source_stem": "human_operated_medium_seed2_attack_collection_20260528T202958Z",
+      "windows": 17,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 17
+    },
+    {
+      "source_stem": "human_operated_medium_seed3_attack_collection_20260528T202958Z",
+      "windows": 17,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 17
+    },
+    {
+      "source_stem": "identity_lotl_high_seed1_attack_collection_20260528T202958Z",
+      "windows": 12,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 11
+    },
+    {
+      "source_stem": "identity_lotl_high_seed2_attack_collection_20260528T202958Z",
+      "windows": 12,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 11
+    },
+    {
+      "source_stem": "identity_lotl_high_seed3_attack_collection_20260528T202958Z",
+      "windows": 12,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 11
+    },
+    {
+      "source_stem": "identity_lotl_low_seed1_attack_collection_20260528T202958Z",
+      "windows": 43,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 42
+    },
+    {
+      "source_stem": "identity_lotl_low_seed2_attack_collection_20260528T202958Z",
+      "windows": 43,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 42
+    },
+    {
+      "source_stem": "identity_lotl_low_seed3_attack_collection_20260528T202958Z",
+      "windows": 43,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 42
+    },
+    {
+      "source_stem": "identity_lotl_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 18,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 17
+    },
+    {
+      "source_stem": "identity_lotl_medium_seed2_attack_collection_20260528T202958Z",
+      "windows": 18,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 18
+    },
+    {
+      "source_stem": "identity_lotl_medium_seed3_attack_collection_20260528T202958Z",
+      "windows": 19,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 18
+    },
+    {
+      "source_stem": "mqtt_capture_20260528_173911_192.168.35.2_1883",
+      "windows": 275,
+      "tn": 257,
+      "fp": 18,
+      "fn": 0,
+      "tp": 0
+    },
+    {
+      "source_stem": "mqtt_capture_20260528_223605_192.168.35.2_1883",
+      "windows": 1004,
+      "tn": 939,
+      "fp": 65,
+      "fn": 0,
+      "tp": 0
+    },
+    {
+      "source_stem": "multi_extortion_quad_pressure_high_seed1_attack_collection_20260528T202958Z",
+      "windows": 12,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 11
+    },
+    {
+      "source_stem": "multi_extortion_quad_pressure_high_seed2_attack_collection_20260528T202958Z",
+      "windows": 12,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 11
+    },
+    {
+      "source_stem": "multi_extortion_quad_pressure_high_seed3_attack_collection_20260528T202958Z",
+      "windows": 13,
+      "tn": 0,
+      "fp": 0,
+      "fn": 2,
+      "tp": 11
+    },
+    {
+      "source_stem": "multi_extortion_quad_pressure_low_seed1_attack_collection_20260528T202958Z",
+      "windows": 44,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 43
+    },
+    {
+      "source_stem": "multi_extortion_quad_pressure_low_seed2_attack_collection_20260528T202958Z",
+      "windows": 46,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 45
+    },
+    {
+      "source_stem": "multi_extortion_quad_pressure_low_seed3_attack_collection_20260528T202958Z",
+      "windows": 48,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 47
+    },
+    {
+      "source_stem": "multi_extortion_quad_pressure_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 19,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 18
+    },
+    {
+      "source_stem": "multi_extortion_quad_pressure_medium_seed2_attack_collection_20260528T202958Z",
+      "windows": 20,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 19
+    },
+    {
+      "source_stem": "multi_extortion_quad_pressure_medium_seed3_attack_collection_20260528T202958Z",
+      "windows": 21,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 20
+    },
+    {
+      "source_stem": "privilege_heavy_high_seed1_attack_collection_20260528T202958Z",
+      "windows": 10,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 9
+    },
+    {
+      "source_stem": "privilege_heavy_high_seed2_attack_collection_20260528T202958Z",
+      "windows": 8,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 8
+    },
+    {
+      "source_stem": "privilege_heavy_high_seed3_attack_collection_20260528T202958Z",
+      "windows": 8,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 8
+    },
+    {
+      "source_stem": "privilege_heavy_low_seed1_attack_collection_20260528T202958Z",
+      "windows": 35,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 35
+    },
+    {
+      "source_stem": "privilege_heavy_low_seed2_attack_collection_20260528T202958Z",
+      "windows": 29,
+      "tn": 0,
+      "fp": 0,
+      "fn": 2,
+      "tp": 27
+    },
+    {
+      "source_stem": "privilege_heavy_low_seed3_attack_collection_20260528T202958Z",
+      "windows": 35,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 35
+    },
+    {
+      "source_stem": "privilege_heavy_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 15
+    },
+    {
+      "source_stem": "privilege_heavy_medium_seed2_attack_collection_20260528T202958Z",
+      "windows": 15,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 15
+    },
+    {
+      "source_stem": "privilege_heavy_medium_seed3_attack_collection_20260528T202958Z",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 15
+    },
+    {
+      "source_stem": "stealth_dwell_high_seed1_attack_collection_20260528T202958Z",
+      "windows": 10,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 9
+    },
+    {
+      "source_stem": "stealth_dwell_high_seed2_attack_collection_20260528T202958Z",
+      "windows": 12,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 11
+    },
+    {
+      "source_stem": "stealth_dwell_high_seed3_attack_collection_20260528T202958Z",
+      "windows": 11,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 10
+    },
+    {
+      "source_stem": "stealth_dwell_low_seed1_attack_collection_20260528T202958Z",
+      "windows": 30,
+      "tn": 0,
+      "fp": 0,
+      "fn": 3,
+      "tp": 27
+    },
+    {
+      "source_stem": "stealth_dwell_low_seed2_attack_collection_20260528T202958Z",
+      "windows": 39,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 38
+    },
+    {
+      "source_stem": "stealth_dwell_low_seed3_attack_collection_20260528T202958Z",
+      "windows": 36,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 35
+    },
+    {
+      "source_stem": "stealth_dwell_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 15,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 14
+    },
+    {
+      "source_stem": "stealth_dwell_medium_seed2_attack_collection_20260528T202958Z",
+      "windows": 17,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 17
+    },
+    {
+      "source_stem": "stealth_dwell_medium_seed3_attack_collection_20260528T202958Z",
+      "windows": 17,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 16
+    },
+    {
+      "source_stem": "worm_fast_high_seed1_attack_collection_20260528T202958Z",
+      "windows": 8,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 8
+    },
+    {
+      "source_stem": "worm_fast_high_seed2_attack_collection_20260528T202958Z",
+      "windows": 8,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 8
+    },
+    {
+      "source_stem": "worm_fast_high_seed3_attack_collection_20260528T202958Z",
+      "windows": 8,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 8
+    },
+    {
+      "source_stem": "worm_fast_low_seed1_attack_collection_20260528T202958Z",
+      "windows": 35,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 35
+    },
+    {
+      "source_stem": "worm_fast_low_seed2_attack_collection_20260528T202958Z",
+      "windows": 23,
+      "tn": 0,
+      "fp": 0,
+      "fn": 3,
+      "tp": 20
+    },
+    {
+      "source_stem": "worm_fast_low_seed3_attack_collection_20260528T202958Z",
+      "windows": 38,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 37
+    },
+    {
+      "source_stem": "worm_fast_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 15,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 14
+    },
+    {
+      "source_stem": "worm_fast_medium_seed2_attack_collection_20260528T202958Z",
+      "windows": 14,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 14
+    },
+    {
+      "source_stem": "worm_fast_medium_seed3_attack_collection_20260528T202958Z",
+      "windows": 13,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 12
+    }
+  ],
+  "feature_columns": [
+    "num_nodes",
+    "num_edges",
+    "graph_density",
+    "total_publish_count",
+    "total_packet_count",
+    "total_payload_energy",
+    "mean_payload_size",
+    "max_payload_energy",
+    "topic_diversity_sum",
+    "edge_weight_sum",
+    "edge_weight_log_sum",
+    "edge_payload_energy",
+    "edge_topic_diversity_sum"
+  ]
+}

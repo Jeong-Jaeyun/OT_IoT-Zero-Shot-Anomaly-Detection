@@ -1,0 +1,5 @@
+﻿mode,policy,train_windows,validation_windows,validation_normal_windows,validation_attack_windows,auroc,auprc,precision,recall,f1,tn,fp,fn,tp,output
+sanity,network_only_endpoint,2982,1408,1279,129,0.9935784376117485,0.9658988752605006,0.5951219512195122,0.9457364341085271,0.7305389221556886,1196,83,7,122,data\processed\experiments\lfses_schedule\sanity\network_only_endpoint
+sanity,semantic_enhanced_device_phase,2982,1408,1279,129,0.9933178173354911,0.9652132037645463,0.5727699530516432,0.9457364341085271,0.7134502923976608,1188,91,7,122,data\processed\experiments\lfses_schedule\sanity\semantic_enhanced_device_phase
+sanity,semantic_enhanced_device_topic,2982,1408,1279,129,0.9933178173354911,0.9652132037645463,0.5727699530516432,0.9457364341085271,0.7134502923976608,1188,91,7,122,data\processed\experiments\lfses_schedule\sanity\semantic_enhanced_device_topic
+

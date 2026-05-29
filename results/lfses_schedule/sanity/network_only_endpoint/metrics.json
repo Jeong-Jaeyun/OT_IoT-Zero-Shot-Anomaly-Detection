@@ -1,0 +1,351 @@
+{
+  "created_at_utc": "2026-05-28T21:45:08+00:00",
+  "mode": "sanity",
+  "policy": "network_only_endpoint",
+  "train_ratio": 0.7,
+  "threshold_quantile": 0.95,
+  "seed": 20260529,
+  "threshold": 25.750844559367124,
+  "train_windows": 2982,
+  "validation_windows": 1408,
+  "validation_normal_windows": 1279,
+  "validation_attack_windows": 129,
+  "auroc": 0.9935784376117485,
+  "auprc": 0.9658988752605006,
+  "precision": 0.5951219512195122,
+  "recall": 0.9457364341085271,
+  "f1": 0.7305389221556886,
+  "fpr": 0.06489444878811572,
+  "fnr": 0.05426356589147287,
+  "tnr": 0.9351055512118843,
+  "balanced_accuracy": 0.9404209926602057,
+  "train_normal_alarm_rate": 0.06270959087860496,
+  "validation_normal_alarm_rate": 0.06489444878811572,
+  "tn": 1196,
+  "fp": 83,
+  "fn": 7,
+  "tp": 122,
+  "confusion_matrix": [
+    [
+      1196,
+      83
+    ],
+    [
+      7,
+      122
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.9941812136325852,
+      "recall": 0.9351055512118843,
+      "f1-score": 0.9637389202256245,
+      "support": 1279.0
+    },
+    "1": {
+      "precision": 0.5951219512195122,
+      "recall": 0.9457364341085271,
+      "f1-score": 0.7305389221556886,
+      "support": 129.0
+    },
+    "accuracy": 0.9360795454545454,
+    "macro avg": {
+      "precision": 0.7946515824260487,
+      "recall": 0.9404209926602057,
+      "f1-score": 0.8471389211906566,
+      "support": 1408.0
+    },
+    "weighted avg": {
+      "precision": 0.9576196760961602,
+      "recall": 0.9360795454545454,
+      "f1-score": 0.9423732954024557,
+      "support": 1408.0
+    }
+  },
+  "score_margin_mean": 319970.52777348994,
+  "score_margin_median": -23.43766037151695,
+  "score_margin_min": -25.34417293207488,
+  "normal_score_margin_mean": -19.353513700319905,
+  "attack_score_margin_mean": 3492583.381775943,
+  "per_scenario_confusion": [
+    {
+      "scenario": "cross_platform_infra",
+      "windows": 14,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 13
+    },
+    {
+      "scenario": "data_only_extortion",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 15
+    },
+    {
+      "scenario": "human_operated",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 16
+    },
+    {
+      "scenario": "identity_lotl",
+      "windows": 18,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 17
+    },
+    {
+      "scenario": "multi_extortion_quad_pressure",
+      "windows": 19,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 18
+    },
+    {
+      "scenario": "normal",
+      "windows": 1279,
+      "tn": 1196,
+      "fp": 83,
+      "fn": 0,
+      "tp": 0
+    },
+    {
+      "scenario": "privilege_heavy",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 15
+    },
+    {
+      "scenario": "stealth_dwell",
+      "windows": 15,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 14
+    },
+    {
+      "scenario": "worm_fast",
+      "windows": 15,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 14
+    }
+  ],
+  "per_profile_confusion": [
+    {
+      "profile": "cross_platform_infra",
+      "windows": 14,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 13
+    },
+    {
+      "profile": "data_only_extortion",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 15
+    },
+    {
+      "profile": "human_operated",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 16
+    },
+    {
+      "profile": "identity_lotl",
+      "windows": 18,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 17
+    },
+    {
+      "profile": "multi_extortion_quad_pressure",
+      "windows": 19,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 18
+    },
+    {
+      "profile": "privilege_heavy",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 15
+    },
+    {
+      "profile": "stealth_dwell",
+      "windows": 15,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 14
+    },
+    {
+      "profile": "worm_fast",
+      "windows": 15,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 14
+    },
+    {
+      "profile": "nan",
+      "windows": 1279,
+      "tn": 1196,
+      "fp": 83,
+      "fn": 0,
+      "tp": 0
+    }
+  ],
+  "per_variant_confusion": [
+    {
+      "variant": "medium",
+      "windows": 129,
+      "tn": 0,
+      "fp": 0,
+      "fn": 7,
+      "tp": 122
+    },
+    {
+      "variant": "nan",
+      "windows": 1279,
+      "tn": 1196,
+      "fp": 83,
+      "fn": 0,
+      "tp": 0
+    }
+  ],
+  "per_seed_confusion": [
+    {
+      "seed": "1.0",
+      "windows": 129,
+      "tn": 0,
+      "fp": 0,
+      "fn": 7,
+      "tp": 122
+    },
+    {
+      "seed": "nan",
+      "windows": 1279,
+      "tn": 1196,
+      "fp": 83,
+      "fn": 0,
+      "tp": 0
+    }
+  ],
+  "per_capture_confusion": [
+    {
+      "source_stem": "cross_platform_infra_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 14,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 13
+    },
+    {
+      "source_stem": "data_only_extortion_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 15
+    },
+    {
+      "source_stem": "human_operated_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "tp": 16
+    },
+    {
+      "source_stem": "identity_lotl_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 18,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 17
+    },
+    {
+      "source_stem": "mqtt_capture_20260528_173911_192.168.35.2_1883",
+      "windows": 275,
+      "tn": 257,
+      "fp": 18,
+      "fn": 0,
+      "tp": 0
+    },
+    {
+      "source_stem": "mqtt_capture_20260528_223605_192.168.35.2_1883",
+      "windows": 1004,
+      "tn": 939,
+      "fp": 65,
+      "fn": 0,
+      "tp": 0
+    },
+    {
+      "source_stem": "multi_extortion_quad_pressure_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 19,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 18
+    },
+    {
+      "source_stem": "privilege_heavy_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 16,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 15
+    },
+    {
+      "source_stem": "stealth_dwell_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 15,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 14
+    },
+    {
+      "source_stem": "worm_fast_medium_seed1_attack_collection_20260528T202958Z",
+      "windows": 15,
+      "tn": 0,
+      "fp": 0,
+      "fn": 1,
+      "tp": 14
+    }
+  ],
+  "feature_columns": [
+    "num_nodes",
+    "num_edges",
+    "graph_density",
+    "total_publish_count",
+    "total_packet_count",
+    "total_payload_energy",
+    "mean_payload_size",
+    "max_payload_energy",
+    "topic_diversity_sum",
+    "edge_weight_sum",
+    "edge_weight_log_sum",
+    "edge_payload_energy",
+    "edge_topic_diversity_sum"
+  ]
+}

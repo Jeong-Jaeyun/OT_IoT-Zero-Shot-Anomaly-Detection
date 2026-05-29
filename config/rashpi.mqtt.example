@@ -1,0 +1,18 @@
+connection:
+  url: "mqtt://192.168.35.2:1883"
+  username: "your-username"
+  password: "your-password"
+  clientId: vscode_client
+
+subscriptions:
+  - topic: "gpio/security/#"
+    qos: 1
+
+publish:
+  - name: "test message"
+    topic: "gpio/security/test"
+    qos: 1
+    payload: |
+      {
+        "message": "hello from desktop VS Code"
+      }

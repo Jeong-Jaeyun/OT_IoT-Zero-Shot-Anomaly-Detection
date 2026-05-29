@@ -1,0 +1,10 @@
+﻿{
+  "created_at_utc": "2026-05-28T21:47:10+00:00",
+  "mode": "family_coverage",
+  "policies": [
+    "network_only_endpoint",
+    "semantic_enhanced_device_phase",
+    "semantic_enhanced_device_topic"
+  ],
+  "summary": "data\\processed\\experiments\\lfses_schedule\\family_coverage\\summary.csv"
+}

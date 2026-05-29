@@ -1,0 +1,136 @@
+{
+  "scenario_name": "Ransomware-like IoT Propagation Scenario",
+  "scope": "MQTT traffic-level behavioral emulation only",
+  "base_topic": "gpio/security",
+  "device_ids": [
+    "pi-edge-01",
+    "pi-edge-02",
+    "sensor-01",
+    "sensor-02",
+    "door-auth-01"
+  ],
+  "emulated_sources": [
+    "vpn-session-17",
+    "maintenance-laptop",
+    "edge-gateway",
+    "unknown-wifi-client"
+  ],
+  "lf_spectral_profile": {
+    "objective": "create phase-transition spectral energy changes, graph-degree churn, bursty temporal energy, and topic-namespace dispersion",
+    "window_seconds": 1.0,
+    "expected_signal": "abnormal Laplacian Fourier spectrum energy increase during recon, propagation, privilege-escalation emulation, and command burst phases"
+  },
+  "phase_model": [
+    {
+      "name": "initial_access_auth_burst",
+      "description": "Repeated failed authentication-like messages against touch/auth."
+    },
+    {
+      "name": "recon_topic_probe",
+      "description": "Safe enumeration-like messages across status and security topic names."
+    },
+    {
+      "name": "propagation_like_publish",
+      "description": "Fake device identity fan-out without any exploit or payload."
+    },
+    {
+      "name": "privilege_escalation_attempt_simulated",
+      "description": "MQTT-only privilege-escalation intent telemetry; no OS, account, service, token, or permission changes."
+    },
+    {
+      "name": "command_and_control_burst",
+      "description": "Short, dense burst of simulation-only command strings."
+    },
+    {
+      "name": "impact_state_signal",
+      "description": "Simulated lock-state signal telemetry only; no device, file, or permission impact."
+    }
+  ],
+  "auth_usernames": [
+    "admin",
+    "operator",
+    "maintenance",
+    "guest"
+  ],
+  "probe_topics": [
+    "device/status",
+    "device/health",
+    "gpio/security/status",
+    "gpio/security/touch/auth",
+    "gpio/security/device/list",
+    "gpio/security/command"
+  ],
+  "safe_commands": [
+    "lock_simulated",
+    "disable_simulated",
+    "encrypt_simulated"
+  ],
+  "safe_privilege_signals": [
+    "role_probe_simulated",
+    "admin_capability_check_simulated",
+    "sudo_denied_simulated",
+    "policy_change_attempt_simulated",
+    "access_token_scope_probe_simulated"
+  ],
+  "counts": {
+    "auth_attempts": 24,
+    "topic_probes": 18,
+    "propagation_messages": 20,
+    "privilege_escalation_signals": 16,
+    "command_burst": 30,
+    "impact_messages": 10
+  },
+  "timing": {
+    "normal_delay_seconds": 0.08,
+    "burst_delay_seconds": 0.02,
+    "jitter_ratio": 0.35,
+    "phase_gap_seconds": 0.35
+  },
+  "traffic_variants": {
+    "low": {
+      "description": "Low-intensity persistent disorder for testing LFSES beyond obvious bursts.",
+      "timing": {
+        "normal_delay_seconds": 0.35,
+        "burst_delay_seconds": 0.15,
+        "jitter_ratio": 0.5,
+        "phase_gap_seconds": 0.8
+      }
+    },
+    "medium": {
+      "description": "Medium-intensity baseline rhythm.",
+      "timing": {
+        "normal_delay_seconds": 0.14,
+        "burst_delay_seconds": 0.05,
+        "jitter_ratio": 0.45,
+        "phase_gap_seconds": 0.45
+      }
+    },
+    "high": {
+      "description": "High-intensity burst and obvious communication disorder.",
+      "timing": {
+        "normal_delay_seconds": 0.08,
+        "burst_delay_seconds": 0.02,
+        "jitter_ratio": 0.35,
+        "phase_gap_seconds": 0.35
+      }
+    },
+    "aggressive": {
+      "description": "High temporal burst and obvious communication disorder.",
+      "timing": {
+        "normal_delay_seconds": 0.08,
+        "burst_delay_seconds": 0.02,
+        "jitter_ratio": 0.35,
+        "phase_gap_seconds": 0.35
+      }
+    },
+    "stealth": {
+      "description": "Low-rate persistent disorder for testing LFSES beyond obvious bursts.",
+      "timing": {
+        "normal_delay_seconds": 0.35,
+        "burst_delay_seconds": 0.15,
+        "jitter_ratio": 0.5,
+        "phase_gap_seconds": 0.8
+      }
+    }
+  }
+}
