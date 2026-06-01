@@ -1,0 +1,19 @@
+\begin{table}[t]
+\caption{Energy-Head Computational Cost}
+\label{tab:computational_cost}
+\centering
+\footnotesize
+\begin{tabular}{lccc}
+\hline
+Method & Fit (ms) & Score/window ($\mu$s) & Score total (ms) \\
+\hline
+Euclidean L2 & 0.08 & 0.06 & 0.36 \\
+Z-score max & 1.00 & 0.33 & 1.89 \\
+Aggregate-only Mahalanobis & 1.32 & 0.08 & 0.44 \\
+Mahalanobis & 2.94 & 0.35 & 2.03 \\
+One-Class SVM & 18.46 & 11.45 & 66.45 \\
+LOF & 186.86 & 75.33 & 437.16 \\
+Isolation Forest & 1490.26 & 21.54 & 124.98 \\
+\hline
+\end{tabular}
+\end{table}

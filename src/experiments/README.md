@@ -1,46 +1,56 @@
-# LFSES Experiment Code Map
+# Experiment Runners
 
-This folder contains the experiment runners built on top of the processed
-window tables.
+This directory contains the public, detection-focused experiment runners.
+Generated outputs are written under `results/` or `data/processed/` and are
+ignored by Git except for curated summaries under `results/summary`.
 
-## Main Scripts
+## Public Runners
 
 - `run_lfses_window_smoke.py`
-  - Single-policy smoke test.
-  - Uses `network_only_endpoint` by default.
-  - Trains on the first 70% of normal windows and validates on the remaining
-    normal windows plus all attack windows.
+  - Aggregates LFSES window node/edge tables and evaluates a Mahalanobis smoke
+    test.
 
 - `run_lfses_full_experiment.py`
-  - Runs the main policy and semantic ablations.
-  - Produces `data\processed\experiments\lfses_full\summary.csv`.
+  - Runs the original LFSES policy comparison on processed window tables.
 
 - `run_lfses_diagnostics.py`
-  - Runs overfitting diagnostics.
-  - Includes threshold sweep, feature ablation, and consistency-preserving weak
-    attack sensitivity.
-  - Produces `data\processed\experiments\lfses_diagnostics\diagnostics_summary.csv`.
+  - Runs diagnostic checks for thresholding, ablation, and weak-attack
+    sensitivity.
 
-- `run_lfses_low_data_sensitivity.py`
-  - Runs supplementary low-data sensitivity checks.
-  - Sweeps normal training evidence over 5%, 10%, 25%, 50%, and 80% using
-    contiguous normal blocks, while keeping attack runs validation-only.
-  - Produces compact curated outputs under `results\lfses_low_data_sensitivity`.
+- `run_lfses_mahalanobis_main_analysis.py`
+  - Paper-facing Mahalanobis analysis: descriptor ablation, external baselines,
+    threshold robustness, energy separation, whitened contribution summaries,
+    and computational cost.
 
-## Recommended Order
+- `prepare_ieee_paper_assets.py`
+  - Generates IEEE-style figures and tables from Mahalanobis analysis outputs.
+
+- `run_xiiotid_strict_baselines.py`
+  - Evaluates strict X-IIoTID tabular features with Mahalanobis, Isolation
+    Forest, One-Class SVM, and LOF under a calibration-normal quantile
+    threshold.
+
+## X-IIoTID Strict Benchmark
 
 ```powershell
-python .\src\preprocessing\pcap_to_lfses_flows.py
-python .\src\preprocessing\build_lfses_windows.py --feature-set network_only --graph-mode endpoint
-python .\src\preprocessing\build_lfses_windows.py --feature-set semantic_enhanced --graph-mode device_phase
-python .\src\preprocessing\build_lfses_windows.py --feature-set semantic_enhanced --graph-mode device_topic
+python .\src\preprocessing\prepare_xiiotid_strict.py `
+  --input-csv ".\data\raw\archive\X-IIoTID dataset.csv" `
+  --output-root ".\data\processed\xiiotid_strict" `
+  --overwrite
 
-conda run -n QEC python .\src\experiments\run_lfses_full_experiment.py
-conda run -n QEC python .\src\experiments\run_lfses_diagnostics.py
-python .\src\experiments\run_lfses_low_data_sensitivity.py
+python .\src\experiments\run_xiiotid_strict_baselines.py `
+  --prepared-root ".\data\processed\xiiotid_strict" `
+  --output-root ".\results\xiiotid_strict_baselines_q99" `
+  --threshold-quantile 0.99 `
+  --max-baseline-fit-rows 50000 `
+  --overwrite
 ```
 
-## Interpretation
+## LFSES Mahalanobis Analysis
 
-Use `network_only_endpoint` as the main result. Treat semantic graph modes and
-diagnostics as ablation and robustness checks, not as final performance claims.
+```powershell
+python .\src\experiments\run_lfses_mahalanobis_main_analysis.py
+python .\src\experiments\prepare_ieee_paper_assets.py
+```
+
+Raw data and full generated result folders are intentionally not redistributed.

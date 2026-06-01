@@ -1,8 +1,8 @@
 connection:
-  url: "mqtt://192.168.35.2:1883"
+  url: "mqtt://<broker-host>:1883"
   username: "your-username"
   password: "your-password"
-  clientId: vscode_client
+  clientId: example_client
 
 subscriptions:
   - topic: "gpio/security/#"

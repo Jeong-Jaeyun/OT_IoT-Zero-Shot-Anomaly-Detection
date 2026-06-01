@@ -18,10 +18,19 @@ import csv
 import json
 import math
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
-from zoneinfo import ZoneInfo
+
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # Python 3.8 fallback for the default local cutoff timezone.
+    def ZoneInfo(timezone_name: str) -> timezone:
+        if timezone_name in {"UTC", "Etc/UTC", "Z"}:
+            return timezone.utc
+        if timezone_name == "Asia/Seoul":
+            return timezone(timedelta(hours=9), name="Asia/Seoul")
+        raise ValueError("Python 3.9+ is required for arbitrary IANA time zones.")
 
 
 ROOT = Path(__file__).resolve().parents[2]

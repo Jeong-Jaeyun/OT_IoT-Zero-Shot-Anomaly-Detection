@@ -117,3 +117,50 @@ Graph modes:
 
 Windows are built per `source_file` by default so Normal and Ransomware captures
 do not share one large global clock.
+
+## X-IIoTID Strict Tabular Preparation
+
+`prepare_xiiotid_strict.py` prepares the raw X-IIoTID CSV under
+`data\raw\archive` for a leakage-resistant tabular anomaly benchmark.
+
+Default policy:
+
+- labels `class1`, `class2`, `class3` are kept only in metadata.
+- alert columns `anomaly_alert`, `OSSEC_alert`, `OSSEC_alert_level` are removed
+  from features.
+- host activity flags such as login, file, process, physical read/write, and
+  privilege indicators are removed from features by default.
+- identity/time columns `Date`, `Timestamp`, `Scr_IP`, `Des_IP` are removed from
+  features by default.
+- normal rows are split into `fit`, `calibration`, and held-out `test` rows.
+- all attack rows are assigned to `test` for category-wise evaluation.
+
+Prepared outputs are written to:
+
+```text
+data\processed\xiiotid_strict
+```
+
+Run only when ready to create the processed matrix:
+
+```powershell
+python .\src\preprocessing\prepare_xiiotid_strict.py `
+  --input-csv ".\data\raw\archive\X-IIoTID dataset.csv" `
+  --output-root ".\data\processed\xiiotid_strict" `
+  --overwrite
+```
+
+Recommended explicit form:
+
+```powershell
+python .\src\preprocessing\prepare_xiiotid_strict.py `
+  --input-csv ".\data\raw\archive\X-IIoTID dataset.csv" `
+  --output-root ".\data\processed\xiiotid_strict" `
+  --fit-normal-ratio 0.70 `
+  --calibration-normal-ratio 0.15 `
+  --seed 42
+```
+
+Use `--profile-only` for label and split diagnostics without writing the full
+feature matrix. Use `--overwrite` only when replacing an existing manifest is
+intentional.

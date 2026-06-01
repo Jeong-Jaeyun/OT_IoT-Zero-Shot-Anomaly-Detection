@@ -15,11 +15,27 @@ rashpi.mqtt
 capture_paths.txt
 data/capture_paths.txt
 
+# Non-public research and dual-use/local device code
+src/attack_simulator/
+IoT_device/
+external/
+docs/
+
 # Large local artifacts
 data/
 video_record/
+results/*
+!results/README.md
+!results/summary/
+!results/summary/**
 *.etl
 *.pcap
 *.pcapng
 *.parquet
 *.mp4
+
+# Exploratory runners kept local unless explicitly released
+src/experiments/plot_lfses_main_figures.py
+src/experiments/run_lfses_energy_head_comparison.py
+src/experiments/run_lfses_qiskit_*.py
+src/experiments/run_lfses_train_support_sweep_q99.py

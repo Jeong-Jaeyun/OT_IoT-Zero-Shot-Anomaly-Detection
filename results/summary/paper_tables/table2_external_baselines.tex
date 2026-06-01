@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\caption{External Baseline Comparison under the Same q99 Calibration Protocol}
+\label{tab:baseline_comparison}
+\centering
+\footnotesize
+\begin{tabular}{llcccccc}
+\hline
+Method & Feature space & F1 & FPR (\%) & Recall & Precision & AUROC & AUPRC \\
+\hline
+One-Class SVM & Full LFSES & 0.975 & 4.77 & 0.988 & 0.962 & 0.998 & 0.998 \\
+Mahalanobis & Full LFSES & 0.959 & 1.36 & 0.931 & 0.988 & 0.994 & 0.995 \\
+Aggregate-only Mahalanobis & Node/window aggregate & 0.953 & 1.95 & 0.924 & 0.983 & 0.994 & 0.995 \\
+Z-score max & Full LFSES & 0.916 & 2.81 & 0.867 & 0.975 & 0.986 & 0.986 \\
+Euclidean L2 & Full LFSES & 0.907 & 3.05 & 0.851 & 0.971 & 0.986 & 0.989 \\
+Isolation Forest & Full LFSES & 0.871 & 1.41 & 0.781 & 0.985 & 0.976 & 0.978 \\
+LOF & Full LFSES & 0.254 & 0.34 & 0.146 & 0.981 & 0.911 & 0.871 \\
+\hline
+\end{tabular}
+\end{table*}

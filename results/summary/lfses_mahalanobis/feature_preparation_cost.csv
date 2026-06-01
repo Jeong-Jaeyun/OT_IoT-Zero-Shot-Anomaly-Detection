@@ -1,0 +1,4 @@
+policy,mode,load_input_seconds,aggregate_feature_seconds,split_seconds,feature_preparation_seconds,windows,train_windows,validation_windows,validation_split_id
+network_only_endpoint,full_72,0.13385729999999985,17.795855,0.015260399999998953,17.9449727,5803,2982,2821,9998b635f3c363db
+semantic_enhanced_device_phase,full_72,0.36730900000000233,19.4328657,0.013826099999995733,19.8140008,5803,2982,2821,9998b635f3c363db
+semantic_enhanced_device_topic,full_72,0.33575049999999607,18.3216306,0.01481199999999916,18.672193099999994,5803,2982,2821,9998b635f3c363db
